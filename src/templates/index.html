@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estação Meteorológica IoT – monitoramento em tempo real de temperatura, umidade e pressão.">
+    <title>MeteoStation IoT</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Estilos locais -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js (global UMD – acessado como window.Chart nos módulos) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- ===== Cabeçalho ===== -->
+    <header class="header">
+        <div class="header__inner container">
+
+            <a href="#/" class="header__brand">
+                <span class="header__icon">🌤</span>
+                <span class="header__title">MeteoStation</span>
+            </a>
+
+            <nav class="nav" aria-label="Navegação principal">
+                <a href="#/"          class="nav__link" data-route="/"          id="nav-dashboard">Dashboard</a>
+                <a href="#/historico" class="nav__link" data-route="/historico" id="nav-historico">Histórico</a>
+                <a href="/leituras"   class="nav__link nav__link--api" target="_blank">API JSON</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- ===== Contêiner da SPA ===== -->
+    <main class="main container" id="app-container">
+        <!-- Conteúdo injetado pelo router.js + views/*.js -->
+        <div class="loading-state">
+            <span class="loading-spinner"></span>
+            <p>Iniciando...</p>
+        </div>
+    </main>
+
+    <!-- ===== Rodapé ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p>MeteoStation IoT &copy; 2025 &nbsp;|&nbsp; Flask + SQLite + Chart.js</p>
+        </div>
+    </footer>
+
+    <!-- Entry point da SPA (ES module – carrega router + views) -->
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
